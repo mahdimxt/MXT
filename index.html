@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MXT</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#080610">
+</head>
+<body>
+<div id="splash"><b>MXT</b><span>Connect Beyond Limits</span></div>
+<canvas id="stars"></canvas>
+<canvas id="fxc"></canvas>
+<div id="aurora"><i></i><i></i><i></i></div>
+<form id="auth" data-mode="in" data-via="email">
+ <div class="logo"><i></i><i></i><b>MXT</b></div>
+ <h1 id="hello">خوش برگشتی 👋</h1>
+ <p class="tag">Connect Beyond Limits</p>
+ <div class="box">
+  <div class="seg" id="mode"><u></u><button type="button" data-v="in">ورود</button><button type="button" data-v="up">ثبت‌نام</button></div>
+  <div class="chips" id="via"><button type="button" data-v="email">✉️ ایمیل</button><button type="button" data-v="phone">📱 شماره موبایل</button></div>
+  <label class="f up"><input id="uname" placeholder=" " maxlength="30" autocomplete="name"><span>نام شما</span></label>
+  <div class="pane email">
+   <label class="f"><input id="email" type="email" placeholder=" " autocomplete="email" dir="ltr" required><span>ایمیل</span></label>
+   <label class="f"><input id="pass" type="password" placeholder=" " minlength="6" dir="ltr" required><span>رمز عبور</span><button type="button" id="eye" aria-label="نمایش رمز">👁</button></label>
+   <div class="up"><div id="meter"><i></i></div><label class="f"><input id="pass2" type="password" placeholder=" " dir="ltr"><span>تکرار رمز</span></label></div>
+   <button class="btn" id="go-auth" value="in">ورود به MXT</button>
+   <button type="button" id="forgot">رمز را فراموش کرده‌ای؟</button>
+  </div>
+  <div class="pane phone">
+   <div class="tel" dir="ltr"><select id="cc" aria-label="کد کشور"><option value="+98">🇮🇷 +98</option><option value="+93">🇦🇫 +93</option><option value="+964">🇮🇶 +964</option><option value="+971">🇦🇪 +971</option><option value="+90">🇹🇷 +90</option><option value="+49">🇩🇪 +49</option><option value="+1">🇺🇸 +1</option></select><input id="local" type="tel" placeholder="912 345 6789" autocomplete="tel-national"></div>
+   <input id="phone" type="hidden">
+   <button type="button" class="btn" id="sms">دریافت کد پیامکی</button>
+   <input id="code" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" dir="ltr" hidden>
+   <button type="button" class="btn" id="verify" hidden>تأیید و ورود</button>
+   <div id="recaptcha"></div>
+  </div>
+  <small id="err" role="alert"></small>
+ </div>
+</form>
+<main id="app" hidden>
+ <section id="home">
+  <header><h1>MXT</h1><button id="group" aria-label="گروه جدید">👥</button><button id="theme" aria-label="پوسته">◐</button><button id="out" aria-label="خروج">⏻</button></header>
+  <input id="search" placeholder="جستجوی نام">
+  <ul id="list"></ul>
+ </section>
+ <section id="contacts" class="page">
+  <header><h1>مخاطبین</h1></header>
+  <div class="find"><input id="find" placeholder="نام کاربری یا +شماره" dir="auto"><button id="go" aria-label="جستجو">🔍</button></div>
+  <ul id="found"></ul>
+  <ul id="people"></ul>
+ </section>
+ <section id="settings" class="page">
+  <header><h1>تنظیمات</h1></header>
+  <div class="scroll">
+   <div class="card hero"><i id="myava" class="ava big"></i><input id="myname" placeholder="نام" maxlength="30"><input id="myuser" placeholder="نام کاربری (انگلیسی)" maxlength="20" dir="ltr"><input id="mybio" placeholder="درباره من" maxlength="80"><button id="save" class="btn">ذخیره پروفایل</button></div>
+   <label class="card line">پیدا شدن با شماره<input id="byphone" type="checkbox"></label>
+   <div class="card"><h2>رنگ اصلی</h2><div id="colors"></div></div>
+   <label class="card line">اندازه متن<input id="size" type="range" min="13" max="21"></label>
+   <label class="card line">پوسته روشن<input id="light" type="checkbox"></label>
+   <label class="card line">انیمیشن و افکت<input id="fx" type="checkbox"></label>
+   <label class="card line">ارسال با Enter<input id="enter" type="checkbox"></label>
+   <div class="card"><h2>درباره MXT</h2><small>نسخه ۰٫۳ · Connect Beyond Limits</small></div>
+  </div>
+ </section>
+ <section id="more" class="page">
+  <header><h1>بیشتر</h1></header>
+  <div class="scroll tiles"><button class="card" id="saved">🔖<span>ذخیره‌شده‌ها</span></button><button class="card" id="priv">🔒<span>حریم خصوصی</span></button><button class="card" id="help">❓<span>راهنما</span></button><button class="card" id="share">📨<span>دعوت دوستان</span></button></div>
+ </section>
+ <nav><b></b><button data-p="home" class="act">💬<span>گفتگوها</span></button><button data-p="contacts">👤<span>مخاطبین</span></button><button data-p="settings">⚙️<span>تنظیمات</span></button><button data-p="more">✨<span>بیشتر</span></button></nav>
+ <section id="chat">
+  <header><button id="back" aria-label="بازگشت">➜</button><div><h2 id="name"></h2><small id="status"></small></div><button id="menu" aria-label="گزینه‌ها">⋮</button></header>
+  <input id="q" placeholder="جستجو در گفتگو" hidden>
+  <div id="msgs"></div>
+  <div id="emoji"></div>
+  <button type="button" id="reply" hidden></button>
+  <footer><label aria-label="عکس">📎<input id="file" type="file" accept="image/*" hidden></label><input id="text" placeholder="پیام بنویس" maxlength="4000" autocomplete="off"><button id="mic" aria-label="پیام صوتی">🎤</button><button id="send" aria-label="ارسال">➤</button></footer>
+ </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+  </html>
+  
